@@ -270,7 +270,7 @@
         "warmup_time": -1
     },
     "microbenchmarks.OpCreation.time_operation_constant_create": {
-        "code": "class OpCreation:\n    @safe_to_repeat\n    def time_operation_constant_create(self) -> None:\n        \"\"\"Time creating a constant integer.\"\"\"\n        int_attr = IntAttr.__new__(IntAttr)\n        object.__setattr__(int_attr, \"data\", 100)\n        integer_attr = IntegerAttr.__new__(IntegerAttr)\n        object.__setattr__(integer_attr, \"value\", int_attr)\n        object.__setattr__(integer_attr, \"type\", i32)\n        constant_op = ConstantOp.__new__(ConstantOp)\n        constant_op._operands = SSAValues()  # pyright: ignore[reportPrivateUsage]\n        constant_op.results = SSAValues((OpResult(i32, constant_op, 0),))\n        constant_op.properties = {\"value\": integer_attr}\n        constant_op.attributes = {}\n        constant_op._successors = ()  # pyright: ignore[reportPrivateUsage]\n        constant_op.regions = ()",
+        "code": "class OpCreation:\n    @safe_to_repeat\n    def time_operation_constant_create(self) -> None:\n        \"\"\"Time creating a constant integer.\"\"\"\n        int_attr = IntAttr.__new__(IntAttr)\n        object.__setattr__(int_attr, \"data\", 100)\n        integer_attr = IntegerAttr.__new__(IntegerAttr)\n        object.__setattr__(integer_attr, \"value\", int_attr)\n        object.__setattr__(integer_attr, \"type\", i32)\n        constant_op = ConstantOp.__new__(ConstantOp)\n        constant_op._operands = SSAValues()  # pyright: ignore[reportPrivateUsage]\n        constant_op.results = SSAValues((OpResult(i32, constant_op, 0),))  # pyright: ignore[reportAttributeAccessIssue]\n        constant_op.properties = {\"value\": integer_attr}  # pyright: ignore[reportAttributeAccessIssue]\n        constant_op.attributes = {}  # pyright: ignore[reportAttributeAccessIssue]\n        constant_op._successors = ()  # pyright: ignore[reportPrivateUsage]\n        constant_op.regions = ()  # pyright: ignore[reportAttributeAccessIssue]",
         "min_run_count": 2,
         "name": "microbenchmarks.OpCreation.time_operation_constant_create",
         "number": 0,
@@ -281,7 +281,7 @@
         "sample_time": 0.01,
         "type": "time",
         "unit": "seconds",
-        "version": "8f9db8f3a982fd83eb9a1ebe06af976ff448179b86f98ab28200d0c6573882c5",
+        "version": "7fea979ea0cd510ea5cfc7f3f6c316b650cb8dab6ce977c3fb7a85ef6c558375",
         "warmup_time": -1
     },
     "microbenchmarks.OpCreation.time_operation_constant_init": {
@@ -315,7 +315,7 @@
         "warmup_time": -1
     },
     "microbenchmarks.OpCreation.time_operation_create_optimised": {
-        "code": "class OpCreation:\n    @safe_to_repeat\n    def time_operation_create_optimised(self) -> None:\n        \"\"\"Time creating an empty operation directly.\"\"\"\n        empty_op = EmptyOp.__new__(EmptyOp)\n        empty_op._operands = SSAValues()  # pyright: ignore[reportPrivateUsage]\n        empty_op.results = SSAValues()\n        empty_op.properties = {}\n        empty_op.attributes = {}\n        empty_op._successors = ()  # pyright: ignore[reportPrivateUsage]\n        empty_op.regions = ()",
+        "code": "class OpCreation:\n    @safe_to_repeat\n    def time_operation_create_optimised(self) -> None:\n        \"\"\"Time creating an empty operation directly.\"\"\"\n        empty_op = EmptyOp.__new__(EmptyOp)\n        empty_op._operands = SSAValues()  # pyright: ignore[reportPrivateUsage]\n        empty_op.results = SSAValues()  # pyright: ignore[reportAttributeAccessIssue]\n        empty_op.properties = {}  # pyright: ignore[reportAttributeAccessIssue]\n        empty_op.attributes = {}  # pyright: ignore[reportAttributeAccessIssue]\n        empty_op._successors = ()  # pyright: ignore[reportPrivateUsage]\n        empty_op.regions = ()  # pyright: ignore[reportAttributeAccessIssue]",
         "min_run_count": 2,
         "name": "microbenchmarks.OpCreation.time_operation_create_optimised",
         "number": 0,
@@ -326,7 +326,7 @@
         "sample_time": 0.01,
         "type": "time",
         "unit": "seconds",
-        "version": "3f64dae2efa9be6189218b05958d97164d50bd7688af6a18db61ddd2d1625026",
+        "version": "62e05562e0ae8a41be4580cecf55162c75e78030a8fc27390f8ebca6a1a003cb",
         "warmup_time": -1
     },
     "parser.Parser.time_constant_100": {
